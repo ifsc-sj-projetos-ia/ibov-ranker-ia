@@ -2,9 +2,12 @@
 
 **Ranking de ações da B3 pela probabilidade de superar o Ibovespa nos próximos 21 pregões, com insights de carteira.**
 
-Projeto prático de IA — ICD / ADS · IFSC · Licença MIT
+Projeto prático de IA — ICD / ADS · IFSC São José · Licença MIT<br>
+Autor: Nicolas Franzósi Dos Santos
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ifsc-sj-projetos-ia/ibov-ranker-ia/blob/main/notebooks/01_pipeline_colab.ipynb)
+
+🌐 **[App online: ibov-ranker-ia.streamlit.app](https://ibov-ranker-ia.streamlit.app/)** · 📊 [Slides da apresentação (PDF)](reports/apresentacao.pdf) · 📄 [Relatório curto](reports/relatorio.md) · 📈 [Resultados completos](reports/resultados.md)
 
 > ⚠️ **Ferramenta educacional.** As saídas são estimativas estatísticas baseadas em dados históricos e **não constituem recomendação de investimento** (ver [Análise ética](#análise-ética-e-limitações)).
 
@@ -105,32 +108,47 @@ Abra [`notebooks/01_pipeline_colab.ipynb`](notebooks/01_pipeline_colab.ipynb) pe
 
 ### Local
 
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/ifsc-sj-projetos-ia/ibov-ranker-ia.git
+cd ibov-ranker-ia
+python -m venv .venv
+.venv\Scripts\Activate.ps1          # se der erro de permissão: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+python -m pip install -e ".[dev]"
+
+ibov-ranker all                      # baixa dados → features → treino/validação → ranking → figuras
+ibov-ranker experiments              # (opcional) tabela de ablação
+python -m pytest                     # 17 testes, offline, ~2 s
+
+python -m streamlit run app/streamlit_app.py
+```
+
+**Linux / macOS:**
+
 ```bash
 git clone https://github.com/ifsc-sj-projetos-ia/ibov-ranker-ia.git
 cd ibov-ranker-ia
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
 
-ibov-ranker all            # baixa dados → features → treino/validação → ranking → figuras
-ibov-ranker experiments    # (opcional) tabela de ablação
-pytest                     # 17 testes, offline, ~2 s
+ibov-ranker all
+ibov-ranker experiments              # opcional
+python -m pytest
 
-streamlit run app/streamlit_app.py
+python -m streamlit run app/streamlit_app.py
 ```
+
+Use sempre `python -m streamlit` e `python -m pip` com o ambiente ativado. Assim o app roda com o mesmo Python em que o projeto foi instalado, e não com uma instalação global (que pode ter um Streamlit antigo ou não ter as dependências).
 
 > **Reprodutibilidade exata:** o Yahoo reajusta preços históricos a cada novo provento, então um download feito em outro dia pode mudar as métricas a partir da 4ª casa decimal. Os números deste README foram gerados com dados até **01/12/2026**. Para reproduzi-los exatamente, defina `end: "2026-12-02"` em `configs/config.yaml`.
 
-Comandos individuais: `ibov-ranker ingest | build | train [--tune] | predict | report`. Use `--refresh` para baixar dados novos. Toda a configuração (horizonte, filtros, datas, hiperparâmetros, custos) está em `configs/config.yaml`.
-
-### Deploy (Streamlit Community Cloud)
-
-O app funciona sem rodar o pipeline na nuvem, porque lê um **snapshot** enxuto, versionado em `snapshot/` (cerca de 1 MB, com os últimos 800 pregões, o ranking e as explicações).
-
-1. Atualize o snapshot localmente com `ibov-ranker all && ibov-ranker snapshot`, depois faça commit e push.
-2. Em [share.streamlit.io](https://share.streamlit.io), crie o app apontando para o repositório. Em **Main file path**, use `app/streamlit_app.py`. Em *Advanced settings*, escolha Python 3.11 ou mais recente.
-3. Deixe o app **privado** e compartilhe só com quem vai avaliar (ver [Análise ética](#análise-ética-e-limitações)).
+Comandos individuais: `ibov-ranker ingest | build | train [--tune] | predict | report | snapshot` (o último atualiza os dados que o app online usa). Use `--refresh` para baixar dados novos. Toda a configuração (horizonte, filtros, datas, hiperparâmetros, custos) está em `configs/config.yaml`.
 
 ### Interface (Streamlit)
+
+O app está publicado em **[ibov-ranker-ia.streamlit.app](https://ibov-ranker-ia.streamlit.app/)**. Por causa das regras da organização, o deploy é feito a partir de um fork pessoal deste repositório. Na nuvem, o app lê os dados enxutos versionados em `snapshot/`, sem rodar o pipeline. Localmente, rode `python -m streamlit run app/streamlit_app.py`.
 
 - **🏆 Ranking:** todas as ações com probabilidade e sinal, com filtro por setor.
 - **🔎 Ação:** explicação em texto, gráfico SHAP dos fatores e preço contra o Ibovespa.
