@@ -1,0 +1,517 @@
+{
+  "tuning_best_params": {
+    "num_leaves": 3,
+    "min_child_samples": 2000,
+    "n_estimators": 300
+  },
+  "config": {
+    "horizon": 21,
+    "holdout_start": "2025-06-02",
+    "train_end_holdout": "2025-04-30",
+    "lgbm_params": {
+      "n_estimators": 300,
+      "learning_rate": 0.02,
+      "num_leaves": 3,
+      "min_child_samples": 2000,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0,
+      "random_state": 42,
+      "verbose": -1
+    },
+    "n_features": 15,
+    "features": [
+      "ret_1m_rk",
+      "ret_3m_rk",
+      "ret_6m_rk",
+      "mom_12_1_rk",
+      "rel_ret_1m_rk",
+      "rel_ret_3m_rk",
+      "vol_20d_rk",
+      "vol_60d_rk",
+      "rsi_14_rk",
+      "dist_ma50_rk",
+      "dist_ma200_rk",
+      "drawdown_252_rk",
+      "beta_60d_rk",
+      "liq_log_rk",
+      "vol_ratio_rk"
+    ]
+  },
+  "cv_mean": {
+    "lightgbm": {
+      "accuracy": 0.505099,
+      "f1": 0.506339,
+      "precision": 0.506158,
+      "recall": 0.507761,
+      "base_rate": 0.501106,
+      "roc_auc": 0.507326,
+      "rank_ic_mean": 0.013377,
+      "rank_ic_tstat": 0.781215,
+      "precision_top20": 0.506359,
+      "n_obs": 3309.6
+    },
+    "maioria": {
+      "accuracy": 0.507209,
+      "f1": 0.508486,
+      "precision": 0.50824,
+      "recall": 0.509987,
+      "base_rate": 0.501106,
+      "roc_auc": 0.507096,
+      "rank_ic_mean": 0.013833,
+      "rank_ic_tstat": 0.846685,
+      "precision_top20": 0.50403,
+      "n_obs": 3309.6
+    },
+    "momentum_12_1": {
+      "accuracy": 0.506082,
+      "f1": 0.507723,
+      "precision": 0.507143,
+      "recall": 0.509547,
+      "base_rate": 0.501106,
+      "roc_auc": 0.513722,
+      "rank_ic_mean": 0.025963,
+      "rank_ic_tstat": 0.996943,
+      "precision_top20": 0.51105,
+      "n_obs": 3309.6
+    },
+    "regressao_logistica": {
+      "accuracy": 0.500477,
+      "f1": 0.502026,
+      "precision": 0.501548,
+      "recall": 0.503723,
+      "base_rate": 0.501106,
+      "roc_auc": 0.503927,
+      "rank_ic_mean": 0.00416,
+      "rank_ic_tstat": 0.365234,
+      "precision_top20": 0.504266,
+      "n_obs": 3309.6
+    }
+  },
+  "holdout": {
+    "maioria": {
+      "accuracy": 0.511841,
+      "f1": 0.483854,
+      "precision": 0.456352,
+      "recall": 0.514884,
+      "base_rate": 0.44439,
+      "roc_auc": 0.518758,
+      "rank_ic_mean": 0.014028,
+      "rank_ic_tstat": 1.067382,
+      "precision_top20": 0.463224,
+      "n_obs": 6123
+    },
+    "momentum_12_1": {
+      "accuracy": 0.514127,
+      "f1": 0.486272,
+      "precision": 0.458632,
+      "recall": 0.517457,
+      "base_rate": 0.44439,
+      "roc_auc": 0.522555,
+      "rank_ic_mean": 0.056658,
+      "rank_ic_tstat": 2.356609,
+      "precision_top20": 0.460094,
+      "n_obs": 6123
+    },
+    "regressao_logistica": {
+      "accuracy": 0.502695,
+      "f1": 0.474184,
+      "precision": 0.447231,
+      "recall": 0.504594,
+      "base_rate": 0.44439,
+      "roc_auc": 0.496957,
+      "rank_ic_mean": 0.006359,
+      "rank_ic_tstat": 0.348051,
+      "precision_top20": 0.445227,
+      "n_obs": 6123
+    },
+    "lightgbm": {
+      "accuracy": 0.512494,
+      "f1": 0.484545,
+      "precision": 0.457003,
+      "recall": 0.515619,
+      "base_rate": 0.44439,
+      "roc_auc": 0.518451,
+      "rank_ic_mean": 0.053028,
+      "rank_ic_tstat": 2.863033,
+      "precision_top20": 0.474178,
+      "n_obs": 6123
+    }
+  },
+  "backtest": {
+    "cv": {
+      "maioria": {
+        "estrategia": {
+          "retorno_total": 4.913706,
+          "cagr": 0.211837,
+          "volatilidade": 0.252631,
+          "sharpe": 0.549726,
+          "max_drawdown": -0.3707,
+          "periodos": 111,
+          "hit_rate_vs_ibov": 0.531532,
+          "turnover_medio": 1.62655
+        },
+        "estrategia_bruta": {
+          "retorno_total": 6.063675,
+          "cagr": 0.235342,
+          "volatilidade": 0.25277,
+          "sharpe": 0.626596,
+          "max_drawdown": -0.368148,
+          "periodos": 111
+        },
+        "universo_eq": {
+          "retorno_total": 4.856075,
+          "cagr": 0.210555,
+          "volatilidade": 0.245687,
+          "sharpe": 0.556426,
+          "max_drawdown": -0.382619,
+          "periodos": 111
+        },
+        "ibovespa": {
+          "retorno_total": 2.311288,
+          "cagr": 0.138193,
+          "volatilidade": 0.236713,
+          "sharpe": 0.302904,
+          "max_drawdown": -0.373402,
+          "periodos": 111
+        },
+        "cdi": {
+          "retorno_total": 1.227697,
+          "cagr": 0.090451,
+          "volatilidade": 0.010951,
+          "sharpe": null,
+          "max_drawdown": 0.0,
+          "periodos": 111
+        }
+      },
+      "momentum_12_1": {
+        "estrategia": {
+          "retorno_total": 7.362083,
+          "cagr": 0.258084,
+          "volatilidade": 0.240789,
+          "sharpe": 0.727516,
+          "max_drawdown": -0.393991,
+          "periodos": 111,
+          "hit_rate_vs_ibov": 0.594595,
+          "turnover_medio": 0.521517
+        },
+        "estrategia_bruta": {
+          "retorno_total": 7.850063,
+          "cagr": 0.265822,
+          "volatilidade": 0.240855,
+          "sharpe": 0.753234,
+          "max_drawdown": -0.393486,
+          "periodos": 111
+        },
+        "universo_eq": {
+          "retorno_total": 4.856075,
+          "cagr": 0.210555,
+          "volatilidade": 0.245687,
+          "sharpe": 0.556426,
+          "max_drawdown": -0.382619,
+          "periodos": 111
+        },
+        "ibovespa": {
+          "retorno_total": 2.311288,
+          "cagr": 0.138193,
+          "volatilidade": 0.236713,
+          "sharpe": 0.302904,
+          "max_drawdown": -0.373402,
+          "periodos": 111
+        },
+        "cdi": {
+          "retorno_total": 1.227697,
+          "cagr": 0.090451,
+          "volatilidade": 0.010951,
+          "sharpe": null,
+          "max_drawdown": 0.0,
+          "periodos": 111
+        }
+      },
+      "regressao_logistica": {
+        "estrategia": {
+          "retorno_total": 5.859177,
+          "cagr": 0.231424,
+          "volatilidade": 0.249406,
+          "sharpe": 0.627552,
+          "max_drawdown": -0.423595,
+          "periodos": 111,
+          "hit_rate_vs_ibov": 0.63964,
+          "turnover_medio": 1.068212
+        },
+        "estrategia_bruta": {
+          "retorno_total": 6.707412,
+          "cagr": 0.247045,
+          "volatilidade": 0.249516,
+          "sharpe": 0.678579,
+          "max_drawdown": -0.422017,
+          "periodos": 111
+        },
+        "universo_eq": {
+          "retorno_total": 4.856075,
+          "cagr": 0.210555,
+          "volatilidade": 0.245687,
+          "sharpe": 0.556426,
+          "max_drawdown": -0.382619,
+          "periodos": 111
+        },
+        "ibovespa": {
+          "retorno_total": 2.311288,
+          "cagr": 0.138193,
+          "volatilidade": 0.236713,
+          "sharpe": 0.302904,
+          "max_drawdown": -0.373402,
+          "periodos": 111
+        },
+        "cdi": {
+          "retorno_total": 1.227697,
+          "cagr": 0.090451,
+          "volatilidade": 0.010951,
+          "sharpe": null,
+          "max_drawdown": 0.0,
+          "periodos": 111
+        }
+      },
+      "lightgbm": {
+        "estrategia": {
+          "retorno_total": 7.384555,
+          "cagr": 0.258449,
+          "volatilidade": 0.22937,
+          "sharpe": 0.751609,
+          "max_drawdown": -0.346698,
+          "periodos": 111,
+          "hit_rate_vs_ibov": 0.63964,
+          "turnover_medio": 1.095952
+        },
+        "estrategia_bruta": {
+          "retorno_total": 8.448361,
+          "cagr": 0.274806,
+          "volatilidade": 0.229429,
+          "sharpe": 0.808674,
+          "max_drawdown": -0.345131,
+          "periodos": 111
+        },
+        "universo_eq": {
+          "retorno_total": 4.856075,
+          "cagr": 0.210555,
+          "volatilidade": 0.245687,
+          "sharpe": 0.556426,
+          "max_drawdown": -0.382619,
+          "periodos": 111
+        },
+        "ibovespa": {
+          "retorno_total": 2.311288,
+          "cagr": 0.138193,
+          "volatilidade": 0.236713,
+          "sharpe": 0.302904,
+          "max_drawdown": -0.373402,
+          "periodos": 111
+        },
+        "cdi": {
+          "retorno_total": 1.227697,
+          "cagr": 0.090451,
+          "volatilidade": 0.010951,
+          "sharpe": null,
+          "max_drawdown": 0.0,
+          "periodos": 111
+        }
+      }
+    },
+    "holdout": {
+      "maioria": {
+        "estrategia": {
+          "retorno_total": 0.03485,
+          "cagr": 0.024476,
+          "volatilidade": 0.209721,
+          "sharpe": -0.435944,
+          "max_drawdown": -0.13851,
+          "periodos": 17,
+          "hit_rate_vs_ibov": 0.411765,
+          "turnover_medio": 1.571745
+        },
+        "estrategia_bruta": {
+          "retorno_total": 0.062838,
+          "cagr": 0.043957,
+          "volatilidade": 0.209771,
+          "sharpe": -0.345782,
+          "max_drawdown": -0.136735,
+          "periodos": 17
+        },
+        "universo_eq": {
+          "retorno_total": 0.018448,
+          "cagr": 0.012987,
+          "volatilidade": 0.217537,
+          "sharpe": -0.461894,
+          "max_drawdown": -0.164075,
+          "periodos": 17
+        },
+        "ibovespa": {
+          "retorno_total": 0.224999,
+          "cagr": 0.154021,
+          "volatilidade": 0.206884,
+          "sharpe": 0.13592,
+          "max_drawdown": -0.127793,
+          "periodos": 17
+        },
+        "cdi": {
+          "retorno_total": 0.212275,
+          "cagr": 0.145546,
+          "volatilidade": 0.001141,
+          "sharpe": null,
+          "max_drawdown": 0.0,
+          "periodos": 17
+        }
+      },
+      "momentum_12_1": {
+        "estrategia": {
+          "retorno_total": 0.058834,
+          "cagr": 0.041179,
+          "volatilidade": 0.20021,
+          "sharpe": -0.386499,
+          "max_drawdown": -0.13223,
+          "periodos": 17,
+          "hit_rate_vs_ibov": 0.352941,
+          "turnover_medio": 0.545875
+        },
+        "estrategia_bruta": {
+          "retorno_total": 0.068682,
+          "cagr": 0.048006,
+          "volatilidade": 0.200201,
+          "sharpe": -0.353741,
+          "max_drawdown": -0.128364,
+          "periodos": 17
+        },
+        "universo_eq": {
+          "retorno_total": 0.018448,
+          "cagr": 0.012987,
+          "volatilidade": 0.217537,
+          "sharpe": -0.461894,
+          "max_drawdown": -0.164075,
+          "periodos": 17
+        },
+        "ibovespa": {
+          "retorno_total": 0.224999,
+          "cagr": 0.154021,
+          "volatilidade": 0.206884,
+          "sharpe": 0.13592,
+          "max_drawdown": -0.127793,
+          "periodos": 17
+        },
+        "cdi": {
+          "retorno_total": 0.212275,
+          "cagr": 0.145546,
+          "volatilidade": 0.001141,
+          "sharpe": null,
+          "max_drawdown": 0.0,
+          "periodos": 17
+        }
+      },
+      "regressao_logistica": {
+        "estrategia": {
+          "retorno_total": -0.057878,
+          "cagr": -0.041211,
+          "volatilidade": 0.211655,
+          "sharpe": -0.742411,
+          "max_drawdown": -0.182805,
+          "periodos": 17,
+          "hit_rate_vs_ibov": 0.411765,
+          "turnover_medio": 0.980395
+        },
+        "estrategia_bruta": {
+          "retorno_total": -0.041907,
+          "cagr": -0.029767,
+          "volatilidade": 0.211447,
+          "sharpe": -0.68741,
+          "max_drawdown": -0.174958,
+          "periodos": 17
+        },
+        "universo_eq": {
+          "retorno_total": 0.018448,
+          "cagr": 0.012987,
+          "volatilidade": 0.217537,
+          "sharpe": -0.461894,
+          "max_drawdown": -0.164075,
+          "periodos": 17
+        },
+        "ibovespa": {
+          "retorno_total": 0.224999,
+          "cagr": 0.154021,
+          "volatilidade": 0.206884,
+          "sharpe": 0.13592,
+          "max_drawdown": -0.127793,
+          "periodos": 17
+        },
+        "cdi": {
+          "retorno_total": 0.212275,
+          "cagr": 0.145546,
+          "volatilidade": 0.001141,
+          "sharpe": null,
+          "max_drawdown": 0.0,
+          "periodos": 17
+        }
+      },
+      "lightgbm": {
+        "estrategia": {
+          "retorno_total": 0.135199,
+          "cagr": 0.09364,
+          "volatilidade": 0.209197,
+          "sharpe": -0.122924,
+          "max_drawdown": -0.147437,
+          "periodos": 17,
+          "hit_rate_vs_ibov": 0.352941,
+          "turnover_medio": 1.042002
+        },
+        "estrategia_bruta": {
+          "retorno_total": 0.15532,
+          "cagr": 0.107287,
+          "volatilidade": 0.209321,
+          "sharpe": -0.063026,
+          "max_drawdown": -0.146596,
+          "periodos": 17
+        },
+        "universo_eq": {
+          "retorno_total": 0.018448,
+          "cagr": 0.012987,
+          "volatilidade": 0.217537,
+          "sharpe": -0.461894,
+          "max_drawdown": -0.164075,
+          "periodos": 17
+        },
+        "ibovespa": {
+          "retorno_total": 0.224999,
+          "cagr": 0.154021,
+          "volatilidade": 0.206884,
+          "sharpe": 0.13592,
+          "max_drawdown": -0.127793,
+          "periodos": 17
+        },
+        "cdi": {
+          "retorno_total": 0.212275,
+          "cagr": 0.145546,
+          "volatilidade": 0.001141,
+          "sharpe": null,
+          "max_drawdown": 0.0,
+          "periodos": 17
+        }
+      }
+    }
+  },
+  "feature_importance": {
+    "mom_12_1_rk": 0.2779,
+    "liq_log_rk": 0.1479,
+    "vol_60d_rk": 0.1214,
+    "dist_ma200_rk": 0.078,
+    "ret_1m_rk": 0.0657,
+    "beta_60d_rk": 0.0536,
+    "vol_ratio_rk": 0.0529,
+    "ret_3m_rk": 0.0484,
+    "vol_20d_rk": 0.0467,
+    "ret_6m_rk": 0.0324,
+    "drawdown_252_rk": 0.0282,
+    "rsi_14_rk": 0.0277,
+    "rel_ret_3m_rk": 0.008,
+    "dist_ma50_rk": 0.0058,
+    "rel_ret_1m_rk": 0.0053
+  }
+}

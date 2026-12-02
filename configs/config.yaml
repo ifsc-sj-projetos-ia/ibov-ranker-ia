@@ -1,0 +1,48 @@
+# Configuração central do pipeline. Todos os scripts leem daqui.
+
+data:
+  universe_file: configs/universe_ibov.csv   # ticker, setor
+  benchmark: "^BVSP"                          # Ibovespa no Yahoo Finance
+  start: "2010-01-01"
+  end: null                                   # null = até hoje
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+target:
+  horizon: 21            # pregões à frente (~1 mês)
+
+filters:
+  min_price: 1.0                 # descarta penny stocks
+  min_avg_volume_brl: 5000000    # volume financeiro médio de 21d mínimo (R$)
+  min_history_days: 252          # ação precisa de 1 ano de histórico
+
+sampling:
+  train_every: 5          # amostra 1 a cada 5 pregões no treino (reduz autocorrelação)
+
+validation:
+  first_test_year: 2016   # walk-forward: 1º ano de validação
+  embargo: 21             # pregões removidos entre treino e validação (= horizonte)
+  holdout_start: "2025-06-01"   # dados a partir daqui só são usados na avaliação final
+
+model:
+  # Experimentos (ver reports/experimentos.md): features de mercado/macro fazem o modelo
+  # "decorar" regimes e pioram o walk-forward. Padrão: só features por ação.
+  use_market_features: false
+  lgbm:
+    n_estimators: 300
+    learning_rate: 0.02
+    num_leaves: 3
+    min_child_samples: 2000
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    random_state: 42
+    verbose: -1
+
+backtest:
+  top_quantile: 0.2        # compra os 20% melhores pelo score
+  cost_bps: 10             # custo por lado (corretagem + emolumentos + slippage), em bps
+
+artifacts_dir: artifacts
+figures_dir: reports/figures
